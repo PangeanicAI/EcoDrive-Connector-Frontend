@@ -40,7 +40,7 @@
     "clean-deep": "^3.4.0",
     "date-fns": "^2.30.0",
     "date-fns-tz": "^2.0.1",
-    "inesdata-connector-interface": "file:",
+    "ecodrive-connector-interface": "file:",
     "install": "^0.13.0",
     "jexl": "^2.3.0",
     "json-stable-stringify": "^1.0.2",

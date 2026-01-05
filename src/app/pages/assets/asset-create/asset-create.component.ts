@@ -13,7 +13,7 @@ import { angularMaterialRenderers } from '@jsonforms/angular-material';
 import * as jsonld from 'jsonld';
 import { VocabularyService } from 'src/app/shared/services/vocabulary.service';
 import { JsonFormData } from 'src/app/shared/models/json-form-data';
-import { InesDataStoreAddress } from 'src/app/shared/models/ines-data-store-address';
+import { EcoDriveStoreAddress } from 'src/app/shared/models/eco-drive-store-address';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import { AssetService } from 'src/app/shared/services/asset.service';
 import { BehaviorSubject } from 'rxjs';
@@ -86,8 +86,8 @@ export class AssetCreateComponent implements OnInit {
     type: 'HttpData'
   };
 
-  inesDataStoreAddress: InesDataStoreAddress = {
-    type: 'InesDataStore'
+  ecoDriveStoreAddress: EcoDriveStoreAddress = {
+    type: 'EcoDriveStore'
   };
 
   assetType: any;
@@ -96,7 +96,7 @@ export class AssetCreateComponent implements OnInit {
   selectedForms: JsonFormData[];
   @ViewChildren(NgModel) formControls: QueryList<NgModel>;
 
-  inesDataStoreFiles: File[]
+  ecoDriveStoreFiles: File[]
 
   // Text Editor
   editor = ClassicEditor;
@@ -200,8 +200,8 @@ export class AssetCreateComponent implements OnInit {
       dataAddress = this.amazonS3DataAddress;
     } else if (this.storageTypeId === DATA_ADDRESS_TYPES.httpData) {
       dataAddress = this.httpDataAddress;
-    } else if (this.storageTypeId === DATA_ADDRESS_TYPES.inesDataStore) {
-      dataAddress = this.inesDataStoreAddress;
+    } else if (this.storageTypeId === DATA_ADDRESS_TYPES.ecoDriveStore) {
+      dataAddress = this.ecoDriveStoreAddress;
     } else {
       this.notificationService.showError("Incorrect destination value");
       this.loadingService.hideLoading();
@@ -215,9 +215,9 @@ export class AssetCreateComponent implements OnInit {
       dataAddress: dataAddress
     };
 
-    if (this.storageTypeId === DATA_ADDRESS_TYPES.inesDataStore && this.inesDataStoreAddress?.file) {
+    if (this.storageTypeId === DATA_ADDRESS_TYPES.ecoDriveStore && this.ecoDriveStoreAddress?.file) {
       this.loadingService.showLoading('Processing the file...');
-      const file = this.inesDataStoreAddress?.file;
+      const file = this.ecoDriveStoreAddress?.file;
 
       const chunkSize = 1024 * 1024;
       let offset = 0;
@@ -295,7 +295,7 @@ export class AssetCreateComponent implements OnInit {
       }
       if (this.storageTypeId === DATA_ADDRESS_TYPES.amazonS3 && (!this.amazonS3DataAddress.region || !this.amazonS3DataAddress.accessKeyId || !this.amazonS3DataAddress.secretAccessKey || !this.amazonS3DataAddress.bucketName || !this.amazonS3DataAddress.endpointOverride)) {
         return false;
-      } else if (this.storageTypeId === DATA_ADDRESS_TYPES.inesDataStore && !this.inesDataStoreAddress.file) {
+      } else if (this.storageTypeId === DATA_ADDRESS_TYPES.ecoDriveStore && !this.ecoDriveStoreAddress.file) {
         return false;
       } else {
         return true;
@@ -349,9 +349,9 @@ export class AssetCreateComponent implements OnInit {
 
   setFiles(event: File[]) {
     if (event?.length > 0) {
-      this.inesDataStoreAddress.file = event[0]
+      this.ecoDriveStoreAddress.file = event[0]
     } else {
-      delete this.inesDataStoreAddress.file
+      delete this.ecoDriveStoreAddress.file
     }
   }
 
@@ -378,8 +378,8 @@ export class AssetCreateComponent implements OnInit {
 
 
   async createAsset(assetInput: any) {
-    if (this.storageTypeId === DATA_ADDRESS_TYPES.inesDataStore && this.inesDataStoreAddress.file) {
-      const file = this.inesDataStoreAddress.file;
+    if (this.storageTypeId === DATA_ADDRESS_TYPES.ecoDriveStore && this.ecoDriveStoreAddress.file) {
+      const file = this.ecoDriveStoreAddress.file;
       const chunkSize = 50 * 1024 * 1024; // 50 MB
       const totalChunks = Math.ceil(file.size / chunkSize);
       const fileName = file.name;

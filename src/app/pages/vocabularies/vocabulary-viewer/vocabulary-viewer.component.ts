@@ -67,10 +67,17 @@ export class VocabularyViewerComponent implements OnInit {
   }
 
   loadVocabularies() {
-
-    this.vocabularyService.requestSharedVocabularies()
-      .subscribe(results => {
-        this.vocabularies = results;
+    // Usar requestVocabularies en lugar de requestSharedVocabularies
+    // ya que el endpoint /request no está disponible en este backend
+    this.vocabularyService.requestVocabularies()
+      .subscribe({
+        next: (results) => {
+          this.vocabularies = results;
+        },
+        error: (err) => {
+          console.error('Error loading vocabularies:', err);
+          this.vocabularies = [];
+        }
       });
   }
 

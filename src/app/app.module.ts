@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { NgModule} from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -7,15 +7,11 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { LayoutModule } from '@angular/cdk/layout';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
-import {
-  CONNECTOR_CATALOG_API,
-  CONNECTOR_MANAGEMENT_API,
-  DATA_ADDRESS_TYPES,
-} from './shared/utils/app.constants';
-import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
-import { Oauth2Interceptor } from './shared/interceptors/aouth2.interceptor';
-import { environment } from '../environments/environment';
-import { EdcConnectorClient } from '@think-it-labs/edc-connector-client';
+import { CONNECTOR_CATALOG_API, CONNECTOR_MANAGEMENT_API, DATA_ADDRESS_TYPES } from "./shared/utils/app.constants";
+import { HTTP_INTERCEPTORS, HttpClientModule } from "@angular/common/http";
+import { Oauth2Interceptor } from "./shared/interceptors/aouth2.interceptor";
+import { environment } from "../environments/environment";
+import { EdcConnectorClient } from "@think-it-labs/edc-connector-client";
 import { SharedModule } from './shared/shared.module';
 
 import { AuthService } from './auth/auth.service';
@@ -55,9 +51,10 @@ export function jwtOptionsFactory(authService: AuthService) {
       return accessToken || '';
     },
     allowedDomains: environment.jwt.allowedDomains,
-    disallowedRoutes: environment.jwt.disallowedRoutes,
+    disallowedRoutes: environment.jwt.disallowedRoutes
   };
 }
+
 
 @NgModule({
   imports: [
@@ -73,53 +70,42 @@ export function jwtOptionsFactory(authService: AuthService) {
       jwtOptionsProvider: {
         provide: JWT_OPTIONS,
         useFactory: jwtOptionsFactory,
-        deps: [AuthService],
-      },
+        deps: [AuthService]
+      }
     }),
     OAuthModule.forRoot({
       resourceServer: {
         allowedUrls: environment.runtime.oauth2.allowedUrls.split(','),
         // Add Auth header with Bearer token to all requests
-        sendAccessToken: true,
-      },
-    }),
+        sendAccessToken: true
+      }
+    })
   ],
-  declarations: [AppComponent],
+  declarations: [
+    AppComponent
+  ],
   providers: [
     AuthService,
-    {
-      provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,
-      useValue: { appearance: 'outline' },
-    },
+    {provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: {appearance: 'outline'}},
     {
       provide: CONNECTOR_MANAGEMENT_API,
-      useFactory: () => environment.runtime.managementApiUrl,
+      useFactory: () => environment.runtime.managementApiUrl
     },
     {
       provide: CONNECTOR_CATALOG_API,
-      useFactory: () => environment.runtime.catalogUrl,
+      useFactory: () => environment.runtime.catalogUrl
     },
     {
       provide: 'HOME_CONNECTOR_STORAGE_ACCOUNT',
-      useFactory: () => environment.runtime.storageAccount,
+      useFactory: () => environment.runtime.storageAccount
     },
     {
       provide: 'STORAGE_TYPES',
-      useFactory: () => [
-        { id: DATA_ADDRESS_TYPES.httpData, name: DATA_ADDRESS_TYPES.httpData },
-        { id: DATA_ADDRESS_TYPES.amazonS3, name: 'ExternalStoreS3' },
-        { id: DATA_ADDRESS_TYPES.inesDataStore, name: 'DataStore' },
-      ],
+      useFactory: () => [{id: DATA_ADDRESS_TYPES.httpData, name: DATA_ADDRESS_TYPES.httpData}, {id: DATA_ADDRESS_TYPES.amazonS3, name: 'ExternalStoreS3'}, {id: DATA_ADDRESS_TYPES.ecoDriveStore, name: DATA_ADDRESS_TYPES.ecoDriveStore}],
     },
     {
       provide: 'TRANSFER_TYPES',
-      useFactory: () => [
-        { id: DATA_ADDRESS_TYPES.amazonS3, name: 'ExternalStoreS3' },
-        {
-          id: DATA_ADDRESS_TYPES.inesDataStore,
-          name: DATA_ADDRESS_TYPES.inesDataStore,
-        },
-      ],
+      useFactory: () => [{id: DATA_ADDRESS_TYPES.amazonS3, name: 'ExternalStoreS3'}, {id: DATA_ADDRESS_TYPES.ecoDriveStore, name: DATA_ADDRESS_TYPES.ecoDriveStore}],
     },
     { provide: HTTP_INTERCEPTORS, useClass: Oauth2Interceptor, multi: true },
     {
@@ -128,9 +114,10 @@ export function jwtOptionsFactory(authService: AuthService) {
         return new EdcConnectorClient.Builder()
           .managementUrl(environment.runtime.managementApiUrl)
           .build();
-      },
-    },
+      }
+    }
   ],
-  bootstrap: [AppComponent],
+  bootstrap: [AppComponent]
 })
-export class AppModule {}
+export class AppModule {
+}

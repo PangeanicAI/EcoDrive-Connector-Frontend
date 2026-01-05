@@ -109,3 +109,11 @@ az container create --image ${ACR_NAME}.azurecr.io/edc-showcase/edc-data-dashboa
 ## Contributing
 
 See [how to contribute](https://github.com/eclipse-dataspaceconnector/DataSpaceConnector/blob/main/CONTRIBUTING.md) for details.
+
+# Acknowledgements
+
+EcoDrive is a Data Space connector interface for managing and sharing data in a secure and efficient way. This project is based on the Eclipse Dataspace Connector (EDC) and provides a user-friendly interface for data management operations.
+
+## Credits
+
+This project is derived from the INESData Connector Interface, originally developed as part of the INESData project (https://inesdata-project.eu/), a Spanish Incubator of Data Spaces and AI Services.

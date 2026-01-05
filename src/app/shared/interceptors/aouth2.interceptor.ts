@@ -4,6 +4,7 @@ import { Observable, throwError, from } from 'rxjs';
 import { catchError, switchMap } from 'rxjs/operators';
 
 import { AuthService } from 'src/app/auth/auth.service';
+import { environment } from 'src/environments/environment';
 
 @Injectable()
 export class Oauth2Interceptor implements HttpInterceptor {
@@ -19,9 +20,28 @@ export class Oauth2Interceptor implements HttpInterceptor {
 
     console.debug('Referring a request to the resource ' + request.url, request);
 
+    // Añadir token a peticiones al backend si está autenticado
+    if (this.shouldAddToken(request.url) && this.authService.hasValidToken()) {
+      request = request.clone({
+        setHeaders: {
+          Authorization: `Bearer ${this.authService.getAccessToken()}`
+        }
+      });
+    }
+
     return next.handle(request).pipe(
       catchError((error: HttpErrorResponse) => this.handleError(error, request, next))
     );
+  }
+
+  private shouldAddToken(url: string): boolean {
+    // Añadir token a todas las URLs del backend
+    const backendUrls = [
+      environment.runtime.managementApiUrl,
+      environment.runtime.sharedUrl,
+      environment.runtime.catalogUrl
+    ];
+    return backendUrls.some(backendUrl => url.startsWith(backendUrl));
   }
 
   handleError(error: HttpErrorResponse, request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {

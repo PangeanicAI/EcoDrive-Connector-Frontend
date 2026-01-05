@@ -73,7 +73,7 @@ export class ContractOffersViewerComponent {
 
     if(this.data.dataAddress) {
       if(this.data.privateProperties) {
-        this.dataAddressType = DATA_ADDRESS_TYPES.inesDataStore;
+        this.dataAddressType = DATA_ADDRESS_TYPES.ecoDriveStore;
       } else {
         this.dataAddressType = this.getDataAddressName(this.data.dataAddress.type);
         delete this.data.dataAddress['@type'];

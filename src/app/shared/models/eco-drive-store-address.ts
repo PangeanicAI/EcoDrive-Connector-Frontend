@@ -1,7 +1,8 @@
 import { BaseDataAddress } from "@think-it-labs/edc-connector-client";
 
-export interface InesDataStoreAddress extends BaseDataAddress{
-  type: 'InesDataStore';
+export interface EcoDriveStoreAddress extends BaseDataAddress{
+  type: 'EcoDriveStore';
   folder?: string;
   file?: any;
 }
+

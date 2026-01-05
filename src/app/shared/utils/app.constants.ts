@@ -13,7 +13,7 @@ export const COLLECTION_FORMATS = {
 export const DATA_ADDRESS_TYPES = {
   httpData: 'HttpData',
   amazonS3: 'AmazonS3',
-  inesDataStore: 'InesDataStore'
+  ecoDriveStore: 'EcoDriveStore'
 }
 
 export const ASSET_TYPES = {

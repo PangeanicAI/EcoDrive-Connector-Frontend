@@ -69,8 +69,8 @@ export class ContractViewerComponent implements OnInit {
           try {
             const transferRequest = await this.createTransferRequest(contract, result.dataAddress);
 
-            const initiateTransfer$ = result.dataAddress.type === DATA_ADDRESS_TYPES.inesDataStore
-              ? this.transferService.initiateInesdataTransfer(transferRequest)
+            const initiateTransfer$ = result.dataAddress.type === DATA_ADDRESS_TYPES.ecoDriveStore
+              ? this.transferService.initiateEcodriveTransfer(transferRequest)
               : this.transferService.initiateTransfer(transferRequest);
 
             initiateTransfer$.subscribe({

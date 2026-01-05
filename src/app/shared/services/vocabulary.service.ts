@@ -61,8 +61,9 @@ export class VocabularyService {
         "connectorId": this.PARTICIPANT_ID
       }
 
+    // Usar Management API: /management/vocabularies/request
     return this.http.post<Array<Vocabulary>>(
-      `${this.BASE_URL}${environment.runtime.service.vocabulary.getAll}`, body
+      `${this.MANAGEMENT_BASE_URL}/request`, body
     );
   }
 

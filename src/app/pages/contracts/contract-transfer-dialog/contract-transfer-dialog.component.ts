@@ -24,8 +24,8 @@ export class ContractTransferDialog {
   };
 
    // Storage information
-   inesDataDataAddress: any = {
-    type: 'InesDataStore',
+   ecoDriveDataAddress: any = {
+    type: 'EcoDriveStore',
     region: ''
   };
 
@@ -52,8 +52,8 @@ export class ContractTransferDialog {
         this.notificationService.showError("Review the form fields");
         return;
       }
-    } else if (this.storageTypeId === DATA_ADDRESS_TYPES.inesDataStore) {
-      dataAddress = this.inesDataDataAddress;
+    } else if (this.storageTypeId === DATA_ADDRESS_TYPES.ecoDriveStore) {
+      dataAddress = this.ecoDriveDataAddress;
     } else {
       this.notificationService.showError("Incorrect destination value");
       return;

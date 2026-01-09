@@ -1,0 +1,50 @@
+# ===========================================
+# TEMPLATE: EcoDrive Interface Service
+# ===========================================
+# Este es el bloque que debes usar en tu template
+# para reemplazar la sección de interface
+# 
+# Reemplaza los placeholders {{VAR}} con tus valores
+# ===========================================
+
+  # ==========================================
+  # INTERFACE - Interfaz de gestión EcoDrive
+  # ==========================================
+  interface-{{CONNECTOR_ID}}:
+    # Cambiar a tu imagen ECR:
+    image: {{AWS_ACCOUNT_ID}}.dkr.ecr.{{AWS_REGION}}.amazonaws.com/ecodrive-connector-interface:${INTERFACE_VERSION:-latest}
+    container_name: interface-{{CONNECTOR_ID}}
+    ports:
+      - '{{PORT_INTERFACE}}:8080'
+    environment:
+      # URLs de la API - Usar hostname externo para acceso remoto
+      - MANAGEMENT_API_URL={{EXTERNAL_PROTOCOL}}://{{EXTERNAL_HOSTNAME}}:{{PORT_MANAGEMENT}}/management
+      - CATALOG_URL={{EXTERNAL_PROTOCOL}}://{{EXTERNAL_HOSTNAME}}:{{PORT_MANAGEMENT}}/management/federatedcatalog
+      - SHARED_URL={{EXTERNAL_PROTOCOL}}://{{EXTERNAL_HOSTNAME}}:{{PORT_SHARED}}/shared
+      - PARTICIPANT_ID={{CONNECTOR_ID}}
+      - STORAGE_ACCOUNT={{CONNECTOR_ID}}assets
+      - STORAGE_LINK_TEMPLATE=storageexplorer://v=1
+      - APP_THEME=theme-{{CONNECTOR_NUM}}
+      # Keycloak (URL externa para redirección del navegador)
+      - OAUTH2_ISSUER={{KEYCLOAK_EXTERNAL_URL}}/realms/${KEYCLOAK_REALM:-dataspace}
+      # ⚠️ IMPORTANTE: Cambiar a ecodrive-connector-interface
+      - OAUTH2_REDIRECT_PATH=/ecodrive-connector-interface
+      - OAUTH2_CLIENT_ID=dataspace-users
+      - OAUTH2_SCOPE=openid profile email
+      - OAUTH2_RESPONSE_TYPE=code
+      - OAUTH2_SHOW_DEBUG_INFO=${OAUTH2_DEBUG:-false}
+      # URLs permitidas para CORS y OAuth2 redirect
+      - OAUTH2_ALLOWED_URLS={{EXTERNAL_PROTOCOL}}://{{EXTERNAL_HOSTNAME}}:{{PORT_INTERFACE}},{{EXTERNAL_PROTOCOL}}://{{EXTERNAL_HOSTNAME}}:{{PORT_MANAGEMENT}},{{EXTERNAL_PROTOCOL}}://{{EXTERNAL_HOSTNAME}}:{{PORT_SHARED}},http://localhost:{{PORT_INTERFACE}},http://localhost:{{PORT_MANAGEMENT}}
+    depends_on:
+      {{CONNECTOR_ID}}:
+        condition: service_healthy
+    networks:
+      - ecodrive-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/ecodrive-connector-interface/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+

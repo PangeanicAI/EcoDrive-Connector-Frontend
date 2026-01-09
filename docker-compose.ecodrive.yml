@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  ecodrive-interface:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    platform: ${DOCKER_PLATFORM:-linux/amd64}
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    environment:
+      # API URLs
+      - MANAGEMENT_API_URL=${MANAGEMENT_API_URL}
+      - CATALOG_URL=${CATALOG_URL}
+      - SHARED_URL=${SHARED_URL}
+      - PARTICIPANT_ID=${PARTICIPANT_ID}
+      # Storage
+      - STORAGE_ACCOUNT=${STORAGE_ACCOUNT}
+      - STORAGE_LINK_TEMPLATE=${STORAGE_LINK_TEMPLATE}
+      # OAuth2
+      - OAUTH2_ISSUER=${OAUTH2_ISSUER}
+      - OAUTH2_REDIRECT_PATH=${OAUTH2_REDIRECT_PATH}
+      - OAUTH2_CLIENT_ID=${OAUTH2_CLIENT_ID}
+      - OAUTH2_SCOPE=${OAUTH2_SCOPE}
+      - OAUTH2_RESPONSE_TYPE=${OAUTH2_RESPONSE_TYPE}
+      - OAUTH2_SHOW_DEBUG_INFO=${OAUTH2_SHOW_DEBUG_INFO:-false}
+      - OAUTH2_ALLOWED_URLS=${OAUTH2_ALLOWED_URLS}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/ecodrive-connector-interface/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+

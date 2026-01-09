@@ -72,6 +72,154 @@ npm start
 
 The DataDashboard will be available at `http://localhost:4200`
 
+## Deploy with Docker and Environment Variables
+
+The easiest way to deploy EcoDrive Connector Interface is using Docker with environment variables.
+
+### 1. Create your `.env` file
+
+Copy the example file and configure your values:
+
+```bash
+cp env.example .env
+```
+
+Edit `.env` with your configuration:
+
+```env
+# API URLs del conector EDC
+MANAGEMENT_API_URL=http://your-connector:19193/management
+CATALOG_URL=http://your-connector:19193/management/federatedcatalog
+SHARED_URL=http://your-connector:19196/shared
+
+# Identificador del participante
+PARTICIPANT_ID=your-connector-id
+
+# OAuth2 / Keycloak Configuration
+OAUTH2_ISSUER=http://your-keycloak:8080/realms/dataspace
+OAUTH2_REDIRECT_PATH=/ecodrive-connector-interface
+OAUTH2_CLIENT_ID=dataspace-users
+OAUTH2_SCOPE=openid profile email
+OAUTH2_RESPONSE_TYPE=code
+OAUTH2_SHOW_DEBUG_INFO=false
+OAUTH2_ALLOWED_URLS=http://your-frontend-url
+```
+
+### 2. Build and run with Docker Compose
+
+```bash
+docker compose -f docker-compose.ecodrive.yml up -d
+```
+
+The application will be available at `http://localhost:8080/ecodrive-connector-interface`
+
+### 3. Or run with Docker directly
+
+```bash
+# Build the image
+docker build -f docker/Dockerfile -t ecodrive-interface .
+
+# Run with environment variables
+docker run -d \
+  --name ecodrive-interface \
+  -p 8080:8080 \
+  --env-file .env \
+  ecodrive-interface
+```
+
+### Environment Variables Reference
+
+| Variable                 | Description                    | Required |
+| ------------------------ | ------------------------------ | -------- |
+| `MANAGEMENT_API_URL`     | EDC Management API URL         | ✅       |
+| `CATALOG_URL`            | Federated Catalog URL          | ✅       |
+| `SHARED_URL`             | Shared services URL            | ✅       |
+| `PARTICIPANT_ID`         | Connector participant ID       | ✅       |
+| `STORAGE_ACCOUNT`        | Storage account name           | ❌       |
+| `STORAGE_LINK_TEMPLATE`  | Storage explorer link template | ❌       |
+| `OAUTH2_ISSUER`          | Keycloak/OAuth2 issuer URL     | ✅       |
+| `OAUTH2_REDIRECT_PATH`   | OAuth2 redirect path           | ✅       |
+| `OAUTH2_CLIENT_ID`       | OAuth2 client ID               | ✅       |
+| `OAUTH2_SCOPE`           | OAuth2 scopes                  | ✅       |
+| `OAUTH2_RESPONSE_TYPE`   | OAuth2 response type           | ✅       |
+| `OAUTH2_SHOW_DEBUG_INFO` | Show OAuth2 debug info         | ❌       |
+| `OAUTH2_ALLOWED_URLS`    | Allowed URLs for OAuth2 token  | ✅       |
+
+---
+
+## Deploy to AWS ECR
+
+### Prerequisites
+
+- AWS CLI configured with appropriate credentials
+- Docker installed
+- Permissions to push to ECR
+
+### Build and Push to ECR
+
+Use the provided script:
+
+```bash
+# Make script executable (first time only)
+chmod +x scripts/build-and-push-ecr.sh
+
+# Build and push
+./scripts/build-and-push-ecr.sh \
+  -a YOUR_AWS_ACCOUNT_ID \
+  -r eu-west-1 \
+  -t v1.0.0
+```
+
+Or manually:
+
+```bash
+# Variables
+AWS_ACCOUNT_ID=123456789012
+AWS_REGION=eu-west-1
+ECR_REPO=ecodrive-connector-interface
+IMAGE_TAG=latest
+
+# Login to ECR
+aws ecr get-login-password --region $AWS_REGION | \
+  docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com
+
+# Create repository (if not exists)
+aws ecr create-repository --repository-name $ECR_REPO --region $AWS_REGION
+
+# Build
+docker build -f docker/Dockerfile -t $ECR_REPO:$IMAGE_TAG .
+
+# Tag and Push
+docker tag $ECR_REPO:$IMAGE_TAG $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPO:$IMAGE_TAG
+docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPO:$IMAGE_TAG
+```
+
+### Use in Docker Compose
+
+```yaml
+services:
+  ecodrive-interface:
+    image: ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/ecodrive-connector-interface:latest
+    ports:
+      - "8080:8080"
+    environment:
+      - MANAGEMENT_API_URL=http://your-connector:19193/management
+      - CATALOG_URL=http://your-connector:19193/management/federatedcatalog
+      - SHARED_URL=http://your-connector:19196/shared
+      - PARTICIPANT_ID=your-connector-id
+      - OAUTH2_ISSUER=http://keycloak:8080/realms/dataspace
+      - OAUTH2_REDIRECT_PATH=/ecodrive-connector-interface
+      - OAUTH2_CLIENT_ID=dataspace-users
+      - OAUTH2_SCOPE=openid profile email
+      - OAUTH2_RESPONSE_TYPE=code
+      - OAUTH2_SHOW_DEBUG_INFO=false
+      - OAUTH2_ALLOWED_URLS=http://your-frontend:8080,http://your-connector:19193
+```
+
+> ⚠️ **Important**: Remember to change `OAUTH2_REDIRECT_PATH` from `/inesdata-connector-interface` to `/ecodrive-connector-interface` if migrating from INESData.
+
+---
+
 ## Deploy to Azure
 
 Create a resource group and container registry:

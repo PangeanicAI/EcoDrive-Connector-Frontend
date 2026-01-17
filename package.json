@@ -53,7 +53,7 @@
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^17.3.11",
-    "@angular/cli": "^17.3.11",
+    "@angular/cli": "^21.1.0",
     "@angular/compiler-cli": "^17.3.11",
     "@types/jasmine": "~4.0.3",
     "@types/jsonld": "^1.5.13",

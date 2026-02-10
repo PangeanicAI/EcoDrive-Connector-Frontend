@@ -11,10 +11,10 @@ export const environment = {
     disallowedRoutes: [/.\/token\.*/i, /.\/public\.*/i],
   },
   runtime: {
-    managementApiUrl: 'http://vssrv07.pangeanic.local:19193/management',
+    managementApiUrl: 'http://ecodrive.pangeanic.com:19193/management',
     catalogUrl:
-      'http://vssrv07.pangeanic.local:19193/management/federatedcatalog',
-    sharedUrl: 'http://vssrv07.pangeanic.local:19196/shared',
+      'http://ecodrive.pangeanic.com:19193/management/federatedcatalog',
+    sharedUrl: 'http://ecodrive.pangeanic.com:19196/shared',
     participantId: 'connector-c1',
     storageAccount: 'company2assets',
     storageExplorerLinkTemplate: 'storageexplorer://v=1',
@@ -57,6 +57,7 @@ export const environment = {
       },
       transferProcess: {
         baseUrl: '/v3/transferprocesses',
+        inesdataBaseUrl: '/v3/inesdatatransferprocesses',
         ecodriveBaseUrl: '/v3/ecodrivetransferprocesses',
         get: '/',
         deprovision: '/deprovision',
@@ -77,7 +78,7 @@ export const environment = {
       },
     },
     oauth2: {
-      issuer: 'http://vssrv07.pangeanic.local:8080/realms/dataspace',
+      issuer: 'http://ecodrive.pangeanic.com:8080/realms/dataspace',
       redirectPath: '/ecodrive-connector-interface',
       clientId: 'dataspace-users',
       scope: 'openid profile email',

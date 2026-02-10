@@ -8,7 +8,7 @@
       [mode]="(isHandset$ | async) ? 'over' : 'side'"
       [opened]="(isHandset$ | async) === false"
     >
-      <mat-toolbar>INESData</mat-toolbar>
+      <mat-toolbar>EcoDrive</mat-toolbar>
       <mat-nav-list>
         <ng-container *ngFor="let route of routes">
           <a
@@ -43,7 +43,6 @@
       </mat-toolbar>
       <div class="scrollable-content">
         <router-outlet></router-outlet>
-
       </div>
     </mat-sidenav-content>
   </mat-sidenav-container>

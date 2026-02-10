@@ -48,3 +48,4 @@ Thumbs.db
 .angular/
 .gradle
 build/
+env

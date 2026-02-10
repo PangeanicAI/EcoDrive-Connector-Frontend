@@ -9,6 +9,7 @@ EDC Data Dashboard is a dev frontend application for [EDC Management API](https:
 Developer documentation can be found under [docs/developer](docs/developer/), where the main concepts and decisions are captured as [decision records](docs/developer/decision-records/).
 
 ## Running the frontend locally
+
 Should you want to run the frontend on your development machine, you'll have to configure some backend values. Those are stored in `app.config.json`, and
 by default contain the following:
 
@@ -17,13 +18,15 @@ by default contain the following:
   "managementApiUrl": "{{managementApiUrl}}",
   "catalogUrl": "{{catalogUrl}}",
   "storageAccount": "{{account}}",
-  "storageExplorerLinkTemplate": "storageexplorer://v=1&accountid=/subscriptions/{{subscriptionId}}/resourceGroups/{{resourceGroup}}/providers/Microsoft.Storage/storageAccounts/{{account}}&subscriptionid={{subscriptionId}}&resourcetype=Azure.BlobContainer&resourcename={{container}}",
+  "storageExplorerLinkTemplate": "storageexplorer://v=1&accountid=/subscriptions/{{subscriptionId}}/resourceGroups/{{resourceGroup}}/providers/Microsoft.Storage/storageAccounts/{{account}}&subscriptionid={{subscriptionId}}&resourcetype=Azure.BlobContainer&resourcename={{container}}"
 }
 ```
+
 Substitute the values as necessary:
+
 - `apiKey`: enter here what your EDC instance expects in th `x-api-key` header
 - `catalogUrl`: prepend your connector URL, e.g. `http://localhost`, assuming your catalog endpoint is exposed at port 8181, which is the default
-- `managementApiUrl`:  prepend your connector URL, e.g. `http://localhost`, assuming your IDS endpoint is exposed at port 9191
+- `managementApiUrl`: prepend your connector URL, e.g. `http://localhost`, assuming your IDS endpoint is exposed at port 9191
 - `storageAccount`: insert the name of an Azure Blob Storage account to which the connector has access, otherwise data transfers won't work.
 
 **Be extra careful NOT to commit those changes, as they might leak potentially sensitive information!!!**
@@ -31,11 +34,13 @@ Substitute the values as necessary:
 As some extra safety consider running `git udpate-index --assume-unchanged src/assets/config/app.config.json` before changing this file.
 
 ## Running a frondend and two connectors locally (for demo purpose)
+
 To test the correct functionality locally you can spin up a local docker compose
 that will load two `data-dashboard`s service and two `connector`s, one for consumer
 and one for provider.
 
 Just start the docker compose.
+
 ```shell
 docker compose up
 ```
@@ -44,10 +49,12 @@ Consumer data-dashboard will be available at `http://localhost:18080`
 Provider data-dashboard will be available at `http://localhost:28080`
 
 ### Running DataDashboard from the host machine (for debugging purpose)
+
 To have a quicker development cycle, you can also run the DataDashboard from the
 host machine using `npm start`, sending request against the connector loaded by
 docker compose.
 First you need to change the `app.config.json` this way:
+
 ```json
 {
   ...
@@ -58,6 +65,7 @@ First you need to change the `app.config.json` this way:
 ```
 
 Then start the local DataDashboard:
+
 ```shell
 npm start
 ```
@@ -101,11 +109,3 @@ az container create --image ${ACR_NAME}.azurecr.io/edc-showcase/edc-data-dashboa
 ## Contributing
 
 See [how to contribute](https://github.com/eclipse-dataspaceconnector/DataSpaceConnector/blob/main/CONTRIBUTING.md) for details.
-
-# Acknowledgements
-
-INESData (https://inesdata-project.eu/) is a Spanish Incubator of Data Spaces and AI Services using federated infrastructures in the Cloud. It focuses on simplifying  the tech adoption and accelerating the industry deployment of the national Data Space ecosystem by contributing with four Data Spaces (language, mobility, legal and public tender, and media) to demonstrate the benefits of Data Spaces and applicability of the related technology. It is funded by the Spanish Ministry of Digital Transformation and NextGenerationEU, in the framework of the UNICO I+D CLOUD Program - Real Decreto 959/2022. 
-
-## Disclaimer
-
-Este trabajo ha recibido financiación del proyecto INESData (Infraestructura para la INvestigación de ESpacios de DAtos distribuidos en UPM), un proyecto financiado en el contexto de la convocatoria UNICO I+D CLOUD del Ministerio para la Transformación Digital y de la Función Pública en el marco del PRTR financiado por Unión Europea (NextGenerationEU)

@@ -338,10 +338,10 @@
           </mat-form-field>
         </div>
 
-        <div *ngIf="storageTypeId === 'EcoDriveStore'">
+        <div *ngIf="storageTypeId === 'DataStore'">
           <mat-form-field class="form-field" color="accent">
             <mat-label>Folder</mat-label>
-            <input [(ngModel)]="ecoDriveStoreAddress.folder" matInput />
+            <input [(ngModel)]="inesDataStoreAddress.folder" matInput />
           </mat-form-field>
           <app-uploader-file
             (filesChange)="setFiles($event)"

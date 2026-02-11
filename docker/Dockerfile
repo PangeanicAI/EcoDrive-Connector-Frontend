@@ -15,12 +15,12 @@ RUN npm install &&\
 FROM nginx:alpine
 
 ENV NGINX_HOME=/usr/share/nginx
-RUN mkdir ${NGINX_HOME}/html/inesdata-connector-interface
-RUN chmod 755 ${NGINX_HOME}/html/inesdata-connector-interface
-ENV DOCUMENT_ROOT=${NGINX_HOME}/html/inesdata-connector-interface
+RUN mkdir ${NGINX_HOME}/html/ecodrive-connector-interface
+RUN chmod 755 ${NGINX_HOME}/html/ecodrive-connector-interface
+ENV DOCUMENT_ROOT=${NGINX_HOME}/html/ecodrive-connector-interface
 
 # copy static contents of project to nginx html
-COPY --from=builder /app/dist/inesdata-connector-interface ${DOCUMENT_ROOT}
+COPY --from=builder /app/dist/ecodrive-connector-interface ${DOCUMENT_ROOT}
 
 COPY ./docker/assets/scripts/docker-entrypoint.sh ${NGINX_HOME}
 

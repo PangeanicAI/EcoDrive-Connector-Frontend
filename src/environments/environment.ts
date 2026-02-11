@@ -8,15 +8,15 @@ export const environment = {
     storageKey: 'access_token',
     storageRefreshKey: 'refresh_token',
     allowedDomains: [/.*/i],
-    disallowedRoutes: [/.\/token\.*/i,/.\/public\.*/i]
+    disallowedRoutes: [/.\/token\.*/i, /.\/public\.*/i],
   },
   runtime: {
-    managementApiUrl: "http://localhost:19193/management",
-    catalogUrl: "http://localhost:19193/management/federatedcatalog",
-    sharedUrl: "http://localhost:19196/shared",
-    participantId: "connector-c1",
-    storageAccount: "company2assets",
-    storageExplorerLinkTemplate: "storageexplorer://v=1",
+    managementApiUrl: 'http://localhost:19193/management',
+    catalogUrl: 'http://localhost:19193/management/federatedcatalog',
+    sharedUrl: 'http://localhost:19196/shared',
+    participantId: 'connector-c1',
+    storageAccount: 'company2assets',
+    storageExplorerLinkTemplate: 'storageexplorer://v=1',
     service: {
       asset: {
         baseUrl: '/v3/assets',
@@ -24,27 +24,27 @@ export const environment = {
         finalizeUpload: '/s3assets/finalize-upload',
         get: '/',
         getAll: '/request',
-        count: '/pagination/count?type=asset'
+        count: '/pagination/count?type=asset',
       },
       contractAgreement: {
         baseUrl: '/v3/contractagreements',
         get: '/',
         getAll: '/request',
         getNegotiation: '/negotiation',
-        count: '/pagination/count?type=contractAgreement'
+        count: '/pagination/count?type=contractAgreement',
       },
       policy: {
         baseUrl: '/v3/policydefinitions',
         complexBaseUrl: '/v3/complexpolicydefinitions',
         get: '/',
         getAll: '/request',
-        count: '/pagination/count?type=policyDefinition'
+        count: '/pagination/count?type=policyDefinition',
       },
       contractDefinition: {
         baseUrl: '/v3/contractdefinitions',
         get: '/',
         getAll: '/request',
-        count: '/pagination/count?type=contractDefinition'
+        count: '/pagination/count?type=contractDefinition',
       },
       contractNegotiation: {
         baseUrl: '/v3/contractnegotiations',
@@ -52,7 +52,7 @@ export const environment = {
         agreement: '/agreement',
         state: '/state',
         terminate: '/terminate',
-        getAll: '/request'
+        getAll: '/request',
       },
       transferProcess: {
         baseUrl: '/v3/transferprocesses',
@@ -62,29 +62,29 @@ export const environment = {
         state: '/state',
         terminate: '/terminate',
         getAll: '/request',
-        count: '/pagination/count?type=transferProcess'
+        count: '/pagination/count?type=transferProcess',
       },
       vocabulary: {
         baseUrl: '/connector-vocabularies',
         getAll: '/request-by-connector',
-        managementUrl:'/vocabularies',
-        getAllShared:'/request'
+        managementUrl: '/vocabularies',
+        getAllShared: '/request',
       },
       federatedCatalog: {
         count: '/pagination/count?type=federatedCatalog',
-        paginationRequest: '/request'
-      }
+        paginationRequest: '/request',
+      },
     },
     oauth2: {
       issuer: 'http://keycloak:8080/realms/dataspace',
-      redirectPath: '/inesdata-connector-interface',
+      redirectPath: '/ecodrive-connector-interface',
       clientId: 'dataspace-users',
       scope: 'openid profile email',
       responseType: 'code',
       showDebugInformation: true,
-      allowedUrls: 'http://localhost:4200'
-    }
-  }
+      allowedUrls: 'http://localhost:4200',
+    },
+  },
 };
 
 /*
